@@ -1,0 +1,314 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+  box-shadow: 0 8px 28px rgba(24, 55, 80, 0.08);
+  backdrop-filter: blur(16px);
+  animation: navbar-drop-in 450ms ease-out both;
+}
+
+@keyframes navbar-drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-inner {
+  width: min(100% - 40px, 1240px);
+  min-height: 76px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.navbar-logo {
+  color: #173b59;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navbar-logo span {
+  display: inline-block;
+  color: #13b8a6;
+  animation: logo-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes logo-pulse {
+  50% {
+    transform: scale(1.15);
+    text-shadow: 0 0 14px rgba(19, 184, 166, 0.55);
+  }
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Main navigation links */
+.navbar-links > a,
+.navbar-profile > a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 12px;
+  color: #405367;
+  font-size: 0.95rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    transform 180ms ease;
+}
+
+.navbar-links > a:hover,
+.navbar-profile > a:hover {
+  background: #effaf8;
+  color: #087f75;
+  transform: translateY(-1px);
+}
+
+.navbar-links > a.active,
+.navbar-profile > a.active {
+  background: #e5f8f5;
+  color: #087f75;
+}
+
+/* Register link */
+.navbar-links > a.navbar-cta {
+  margin-left: 4px;
+  padding: 0 19px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #0f8b81, #2563eb);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+}
+
+.navbar-links > a.navbar-cta:hover {
+  background: linear-gradient(120deg, #08756e, #1d4ed8);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Logged-in profile area */
+.navbar-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+  padding: 5px 7px 5px 12px;
+  border: 1px solid #e5f0f1;
+  border-radius: 16px;
+  background: rgba(248, 253, 253, 0.9);
+}
+
+.navbar-profile > a.navbar-profile-link {
+  gap: 9px;
+  padding: 0 8px 0 0;
+  color: #25455c;
+}
+
+.navbar-avatar {
+  display: block;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border: 2px solid #b8eee5;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #e7faf6;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.navbar-profile-link:hover .navbar-avatar {
+  transform: scale(1.07);
+  box-shadow: 0 0 0 4px rgba(19, 184, 166, 0.14);
+}
+
+/* Logout button */
+.navbar-logout {
+  min-height: 40px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #ef4444, #c81e3a);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 5px 13px rgba(220, 38, 38, 0.2);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.navbar-logout:hover {
+  filter: brightness(1.06);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.28);
+}
+
+.navbar-logout:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.navbar-links a:focus-visible,
+.navbar-toggle:focus-visible,
+.navbar-logout:focus-visible {
+  outline: 3px solid rgba(20, 184, 166, 0.48);
+  outline-offset: 3px;
+}
+
+/* Mobile menu button */
+.navbar-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d9eeeb;
+  border-radius: 12px;
+  background: #f0fbf9;
+  color: #126d70;
+  font-size: 1.45rem;
+  cursor: pointer;
+  transition: background-color 180ms ease, transform 180ms ease;
+}
+
+.navbar-toggle:hover {
+  background: #dff7f2;
+  transform: scale(1.04);
+}
+
+/* Mobile menu */
+@media (max-width: 800px) {
+  .navbar-inner {
+    width: min(100% - 28px, 1240px);
+    min-height: 68px;
+  }
+
+  .navbar-logo {
+    font-size: 1.5rem;
+  }
+
+  .navbar-toggle {
+    display: inline-grid;
+    place-items: center;
+  }
+
+  .navbar-links {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 14px;
+    right: 14px;
+    display: flex;
+    align-items: stretch;
+    flex-direction: column;
+    gap: 5px;
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 14px;
+    border: 1px solid transparent;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: 0 16px 36px rgba(24, 55, 80, 0.14);
+    opacity: 0;
+    transition:
+      max-height 280ms ease,
+      padding 280ms ease,
+      opacity 180ms ease,
+      border-color 180ms ease;
+  }
+
+  .navbar-links.open {
+    max-height: 560px;
+    padding: 12px 14px 16px;
+    border-color: #e0efed;
+    opacity: 1;
+  }
+
+  .navbar-links > a,
+  .navbar-profile > a {
+    width: 100%;
+    box-sizing: border-box;
+    justify-content: flex-start;
+    min-height: 46px;
+  }
+
+  .navbar-links > a.navbar-cta {
+    justify-content: center;
+    margin: 5px 0 0;
+  }
+
+  .navbar-profile {
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 5px 0 0;
+    padding: 8px;
+  }
+
+  .navbar-profile > a.navbar-profile-link {
+    width: auto;
+    flex: 1 1 150px;
+  }
+
+  .navbar-profile > a:not(.navbar-profile-link) {
+    order: 2;
+  }
+
+  .navbar-logout {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .navbar-profile > a.navbar-profile-link {
+    flex-basis: 100%;
+  }
+
+  .navbar-logout {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar,
+  .navbar-logo span {
+    animation: none;
+  }
+
+  .navbar-links > a,
+  .navbar-profile > a,
+  .navbar-avatar,
+  .navbar-logout,
+  .navbar-toggle,
+  .navbar-links {
+    transition: none;
+  }
+
+  .navbar-links > a:hover,
+  .navbar-profile > a:hover,
+  .navbar-profile-link:hover .navbar-avatar,
+  .navbar-logout:hover,
+  .navbar-toggle:hover {
+    transform: none;
+  }
+}

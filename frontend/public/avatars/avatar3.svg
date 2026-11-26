@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Avatar 3">
+  <rect width="128" height="128" rx="64" fill="#e8e9fb"/>
+  <path d="M20 128c4-24 20-38 44-38s40 14 44 38" fill="#6269a8"/>
+  <path d="M32 54c0-24 11-38 32-38s32 14 32 38v23H32z" fill="#302b4e"/>
+  <path d="M43 49c0-17 8-26 21-26s21 9 21 26v20c0 17-9 29-21 29S43 86 43 69z" fill="#8f5e49"/>
+  <path d="M40 48c3-18 12-27 24-27s21 9 24 27c-11-3-19-8-24-16-5 8-13 13-24 16" fill="#302b4e"/>
+  <path d="M43 52c-6 8-10 17-11 28-6-17-2-32 11-42zM85 52c6 8 10 17 11 28 6-17 2-32-11-42z" fill="#302b4e"/>
+  <circle cx="55" cy="61" r="2.5" fill="#29283b"/>
+  <circle cx="74" cy="61" r="2.5" fill="#29283b"/>
+  <path d="M57 76c4 4 10 4 14 0" fill="none" stroke="#653b38" stroke-linecap="round" stroke-width="3"/>
+</svg>

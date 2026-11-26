@@ -1,0 +1,82 @@
+.otp-page {
+  --otp-ink: #183b4c;
+  --otp-muted: #8596a0;
+  --otp-teal: #13a89e;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  overflow: hidden;
+  padding: 48px 20px 76px;
+  background: #f5f9f8;
+  color: var(--otp-ink);
+  font-family: "Segoe UI", Inter, system-ui, sans-serif;
+}
+
+.otp-page::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: linear-gradient(rgba(22, 94, 98, .025) 1px, transparent 1px), linear-gradient(90deg, rgba(22, 94, 98, .025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  content: "";
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.otp-glow { position: absolute; z-index: -1; width: 420px; height: 420px; border-radius: 50%; filter: blur(1px); pointer-events: none; }
+.otp-glow-one { top: -230px; right: -75px; background: radial-gradient(circle, rgba(127, 220, 200, .28), transparent 68%); }
+.otp-glow-two { bottom: -285px; left: -100px; background: radial-gradient(circle, rgba(173, 211, 238, .33), transparent 68%); }
+
+.otp-card {
+  width: min(100%, 440px);
+  padding: 38px 42px 30px;
+  border: 1px solid rgba(220, 231, 229, .9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, .94);
+  box-shadow: 0 24px 70px rgba(30, 70, 75, .09), 0 3px 12px rgba(30, 70, 75, .035);
+  text-align: center;
+  animation: otp-arrive .55s cubic-bezier(.2,.75,.25,1) both;
+}
+
+.otp-brand { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 30px; color: #28536a; font-size: 23px; font-weight: 750; letter-spacing: -1.2px; text-decoration: none; }
+.otp-brand-dot { margin-left: -7px; color: var(--otp-teal); }
+.otp-brand-mark { position: relative; display: grid; width: 23px; height: 23px; place-items: center; border-radius: 8px; background: #e8f7f4; }
+.otp-brand-mark i, .otp-brand-mark b { position: absolute; display: block; border-radius: 2px; background: var(--otp-teal); }
+.otp-brand-mark i { width: 13px; height: 4px; }
+.otp-brand-mark b { width: 4px; height: 13px; }
+
+.otp-icon { display: grid; width: 64px; height: 64px; margin: 0 auto 21px; place-items: center; border: 1px solid #d6eee8; border-radius: 19px; background: linear-gradient(145deg, #effaf7, #e6f5f4); color: #159b91; }
+.otp-icon svg { width: 34px; height: 34px; }
+.otp-eyebrow { margin: 0 0 8px; color: #1c9a91; font-size: 10px; font-weight: 750; letter-spacing: 2px; }
+.otp-card h1 { margin: 0; color: #173a4a; font-size: clamp(26px, 6vw, 30px); font-weight: 680; letter-spacing: -1.1px; }
+.otp-description { margin: 12px 0 4px; color: var(--otp-muted); font-size: 14px; }
+.otp-phone { margin: 0; color: #355463; font-size: 14px; font-weight: 650; letter-spacing: .15px; }
+.otp-expiry { margin: 9px 0 0; color: #73868c; font-size: 12px; font-variant-numeric: tabular-nums; }
+.otp-expiry.is-expired { color: #a54848; font-weight: 650; }
+.otp-edit { margin-left: 5px; padding: 3px 5px; border: 0; background: transparent; color: #139b92; font: inherit; font-size: 12px; cursor: pointer; }
+.otp-edit:hover, .otp-resend button:hover { color: #08766f; text-decoration: underline; }
+
+.otp-fieldset { min-width: 0; margin: 29px 0 0; padding: 0; border: 0; }
+.otp-fieldset legend { width: 100%; margin-bottom: 12px; color: #526a75; font-size: 12px; font-weight: 600; text-align: left; }
+.otp-inputs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 9px; }
+.otp-digit { width: 100%; height: 55px; border: 1px solid #dce7e6; border-radius: 11px; outline: 0; background: #fbfdfd; color: #183f50; font: inherit; font-size: 22px; font-weight: 650; text-align: center; transition: border-color .18s, box-shadow .18s, background .18s; }
+.otp-digit:hover { border-color: #b6d7d2; }
+.otp-digit:focus { border-color: #22a99e; background: #fff; box-shadow: 0 0 0 3px rgba(34,169,158,.12); }
+
+.otp-resend { margin: 18px 0 23px; color: #87969d; font-size: 12px; }
+.otp-resend button { padding: 0; border: 0; background: none; color: #128e86; font: inherit; font-weight: 650; cursor: pointer; }
+.otp-submit { display: flex; width: 100%; min-height: 51px; align-items: center; justify-content: center; gap: 10px; border: 0; border-radius: 10px; background: linear-gradient(105deg, #17a99c, #138d91); box-shadow: 0 7px 16px rgba(19,150,145,.17); color: #fff; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; transition: transform .18s ease, box-shadow .18s ease; }
+.otp-submit:hover { transform: translateY(-1px); box-shadow: 0 10px 21px rgba(19,150,145,.25); }
+.otp-submit:active { transform: translateY(0); }
+.otp-submit span { font-size: 19px; font-weight: 400; }
+.otp-message { min-height: 17px; margin: 10px 0 0; color: #788d95; font-size: 11px; line-height: 1.5; }
+.otp-message.is-visible { color: #9b6a2e; }
+.otp-secure { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 19px; padding-top: 18px; border-top: 1px solid #edf1f0; color: #98a5a8; font-size: 10px; }
+.otp-secure span { color: #55b5a3; font-size: 14px; }
+.otp-footer { position: absolute; right: 16px; bottom: 22px; left: 16px; color: #9aa9aa; font-size: 11px; text-align: center; }
+.otp-footer span { padding: 0 5px; color: #52ada2; }
+
+@keyframes otp-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 420px) { .otp-page { padding-inline: 14px; } .otp-card { padding: 32px 22px 25px; } .otp-inputs { gap: 7px; } .otp-digit { height: 51px; border-radius: 9px; } }
+@media (prefers-reduced-motion: reduce) { .otp-card { animation: none; } .otp-submit, .otp-digit { transition: none; } }

@@ -1,0 +1,223 @@
+.doctor-details-page {
+  --details-ink: #173b59;
+  --details-teal: #0f8b81;
+  --details-muted: #637789;
+
+  min-height: calc(100vh - 76px);
+  padding: 48px 24px 80px;
+  color: var(--details-ink);
+  background:
+    radial-gradient(circle at 80% 15%, #dff7f2 0, transparent 28rem),
+    linear-gradient(180deg, #f5fbfa, #fff 480px);
+}
+
+.doctor-details-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 900px;
+  margin: 0 auto 22px;
+  color: var(--details-muted);
+  text-decoration: none;
+  transition: color 180ms ease, gap 180ms ease;
+}
+
+.doctor-details-back:hover {
+  gap: 13px;
+  color: var(--details-teal);
+}
+
+.doctor-details-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: clamp(26px, 5vw, 48px);
+  border: 1px solid #deeeeb;
+  border-radius: 28px;
+  background: #ffffffed;
+  box-shadow: 0 24px 70px #173b5912;
+  animation: details-appear 550ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.doctor-details-card::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, #0f8b81, #28b6a5, #2563eb);
+  content: "";
+}
+
+.doctor-details-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.doctor-details-badge {
+  padding: 8px 13px;
+  border-radius: 999px;
+  color: #087f78;
+  background: #eaf8f5;
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
+.doctor-details-plus {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--details-teal);
+  background: #eaf8f5;
+  font-size: 1.2rem;
+  animation: plus-float 3s ease-in-out infinite;
+}
+
+.doctor-details-avatar {
+  display: grid;
+  width: 96px;
+  height: 96px;
+  margin: 28px 0 18px;
+  place-items: center;
+  border: 5px solid #e1f5f1;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(145deg, #0f8b81, #2563eb);
+  box-shadow: 0 10px 25px #0f8b812b;
+  font-size: 2.4rem;
+  font-weight: 800;
+}
+
+.doctor-details-specialty {
+  margin: 0 0 8px;
+  color: var(--details-teal);
+  font-weight: 750;
+}
+
+.doctor-details-card h1 {
+  margin: 0;
+  font: 700 clamp(2rem, 5vw, 3rem)/1.1 Georgia, serif;
+  letter-spacing: -0.035em;
+}
+
+.doctor-details-email {
+  margin: 10px 0 0;
+  color: var(--details-muted);
+  overflow-wrap: anywhere;
+}
+
+.doctor-details-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.doctor-details-facts > div {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid #e3efed;
+  border-radius: 16px;
+  background: #f8fcfb;
+}
+
+.doctor-details-facts span,
+.doctor-details-facts strong {
+  display: block;
+}
+
+.doctor-details-facts span {
+  margin-bottom: 7px;
+  color: var(--details-muted);
+  font-size: 0.78rem;
+}
+
+.doctor-details-facts strong {
+  overflow-wrap: anywhere;
+  font-size: 0.93rem;
+}
+
+.doctor-details-bio {
+  margin: 24px 0;
+  color: var(--details-muted);
+  line-height: 1.75;
+}
+
+.doctor-details-book {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 19px;
+  border-radius: 14px;
+  color: #fff;
+  background: linear-gradient(110deg, #0f8b81, #2563eb);
+  box-shadow: 0 10px 24px #176c8726;
+  font-weight: 750;
+  text-decoration: none;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.doctor-details-book:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px #176c8738;
+}
+
+.doctor-details-book span {
+  transition: transform 180ms ease;
+}
+
+.doctor-details-book:hover span {
+  transform: translateX(5px);
+}
+
+@keyframes details-appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes plus-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@media (max-width: 600px) {
+  .doctor-details-page {
+    padding: 32px 16px 56px;
+  }
+
+  .doctor-details-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doctor-details-card,
+  .doctor-details-plus {
+    animation: none;
+  }
+
+  .doctor-details-back,
+  .doctor-details-book,
+  .doctor-details-book span {
+    transition: none;
+  }
+
+  .doctor-details-book:hover {
+    transform: none;
+  }
+}
